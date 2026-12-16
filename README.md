@@ -76,12 +76,12 @@ Assets/
 
 |#|Screen|What's on it|Goes to|Status|
 |-|-|-|-|-|
-|1|Splash|Logo, loading bar|Main Menu (auto)|In Unity|
+|1|Splash|Logo, loading bar|Main Menu (auto)|Done|
 |2|Main Menu|Title, Play, Settings, Quit, the 703 key, the closed cabinet. After Play, the key opens the cabinet. The door shelves hold the books (only the Room 703 book can be opened)|Game (Room 703 book), Settings|Done|
-|3|Settings|Volume slider, music toggle, quality dropdown, Back|Main Menu / Pause|Wireframed|
-|4|Game HUD|Pop-up book room, five clue slots (0/5), time, lives, key slot, Pause button|Pause, Game Over / Win|Wireframed|
-|5|Pause|Resume, Restart, Settings, Main Menu|Game, Settings, Main Menu|Wireframed|
-|6|Game Over / Win|Result, clues found, time left, Restart, Main Menu|Game, Main Menu|Wireframed|
+|3|Settings|Volume slider, music toggle, quality dropdown, Back|Main Menu / Pause|Done|
+|4|Game HUD|Pop-up book room, five clue slots (0/5), time, lives, key slot, Pause button|Pause, Game Over / Win|In Unity|
+|5|Pause|Resume, Restart, Settings, Main Menu|Game, Settings, Main Menu|In Unity|
+|6|Game Over / Win|Result, clues found, time left, Restart, Main Menu|Game, Main Menu|In Unity|
 
 **Status:** Planned / Wireframed / In Unity / Done
 
@@ -92,13 +92,16 @@ Assets/
 |1|Main Menu buttons|Punch scale|Click|DOPunchScale|Done|
 |2|Title|Breathing|Always (loop)|DOScale + Yoyo|Done|
 |3|Splash bar|Fill, then punch|Scene start|DOFillAmount, DOPunchScale|Done|
-|4|Clue slot|Pop|Clue found|DOPunchScale|Planned|
-|5|Door lock|Shake|Wrong code|DOShakeAnchorPos|Planned|
-|6|Game Over / Win panel|Scale in|Game ends|DOScale (Ease.OutBack)|Planned|
+|4|Clue slot|Pop|Clue found|DOPunchScale|Done|
+|5|Door lock|Shake|Wrong code|DOShakeAnchorPos|Done|
+|6|Game Over / Win panel|Scale in|Game ends|DOScale (Ease.OutBack)|Done|
 |7|Start screen key|Pulses, then snaps into the keyhole|Play is clicked, key is dropped|DOScale + Yoyo, DOAnchorPos|Done|
 |8|Cabinet|Shake, then 5 hand-drawn frames open the doors|Key is used|DOShakeAnchorPos|Done|
 |9|Books on the shelf|Slide out a little|Mouse over|DOAnchorPos|Planned|
-|10|Pop-up room|Paper objects stand up one by one|Book opens|DOScaleY (Ease.OutBack)|Planned|
+|10|Pop-up room|Paper objects stand up one by one|Book opens|DOScaleY (Ease.OutBack)|Done|
+|11|Splash logo|Grows and fades in|Scene start|DOScale (Ease.OutBack), DOFade|Done|
+|12|Splash screen|Fades to black|Loading bar is full|DOFade|Done|
+|13|Settings panel|Pops and fades in, closes faster|Settings / Back clicked|DOScale (Ease.OutBack), DOFade|Done|
 
 ## 9\. Playtest
 
