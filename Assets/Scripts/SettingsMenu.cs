@@ -9,6 +9,7 @@ public class SettingsMenu : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private CanvasGroup panelGroup;
+    [SerializeField] private Transform box;
     [SerializeField] private Slider volumeSlider;
     [SerializeField] private Toggle musicToggle;
     [SerializeField] private TMP_Dropdown qualityDropdown;
@@ -64,7 +65,7 @@ public class SettingsMenu : MonoBehaviour
     public void Close()
     {
         panelGroup.DOFade(0f, 0.15f);
-        panel.transform.DOScale(0.9f, 0.15f);
+        box.DOScale(0.9f, 0.15f);
         Invoke(nameof(Hide), 0.15f);
     }
 
@@ -73,9 +74,9 @@ public class SettingsMenu : MonoBehaviour
     {
         panel.SetActive(true);
         panelGroup.alpha = 0f;
-        panel.transform.localScale = Vector3.one * 0.8f;
+        box.localScale = Vector3.one * 0.8f;
         panelGroup.DOFade(1f, 0.3f);
-        panel.transform.DOScale(1f, 0.3f).SetEase(Ease.OutBack);
+        box.DOScale(1f, 0.3f).SetEase(Ease.OutBack);
     }
 
     private void Hide()

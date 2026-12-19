@@ -105,10 +105,17 @@ Assets/
 
 ## 9\. Playtest
 
-(Filled in class on 17 December.)
+(Played in class on 17 December.)
 
-* Tester:
+* Testers: Ecem Nur Burgu, Ömer Efe Harbili
 * What confused them:
-* What they liked:
+
+  * Ecem got a little stuck while working out the door code. Ömer had no problem with it.
+  * Ecem said the look of the Settings screen should change.
+  * The title, the buttons and the clue slots were too big.
+* What they liked: Both liked the game, and both liked the cabinet opening scene the most.
 * What I changed after the test:
 
+  * Made the title, the buttons and the game HUD smaller.
+  * Redesigned the Settings panel: torn paper with ink lines like the rest of the menu, a dark background behind it, and the 703 key as the slider handle.
+  * Numbered the order clue (1 Moon, 2 Skull, 3 Eye, 4 Moth), so it is clear which digit comes first.
