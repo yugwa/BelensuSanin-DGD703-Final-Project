@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
@@ -45,7 +46,8 @@ public class SettingsMenu : MonoBehaviour
 
     private void SetMusic(bool isOn)
     {
-        music.mute = isOn == false;
+        // Only the Main Menu has music
+        if (music != null) music.mute = isOn == false;
         PlayerPrefs.SetInt("Music", isOn ? 1 : 0);
     }
 
@@ -58,29 +60,31 @@ public class SettingsMenu : MonoBehaviour
     // Settingsbutton Click Open
     public void Open()
     {
-        Invoke(nameof(Show), 0.2f);
+        StartCoroutine(Show());
     }
 
     // Settingsbackbutton Click Close
     public void Close()
     {
-        panelGroup.DOFade(0f, 0.15f);
-        box.DOScale(0.9f, 0.15f);
-        Invoke(nameof(Hide), 0.15f);
+        StartCoroutine(Hide());
     }
 
-    // Pop and fade in
-    private void Show()
+    // Realtime and SetUpdate(true): the panel also works while the game is paused
+    private IEnumerator Show()
     {
+        yield return new WaitForSecondsRealtime(0.2f);
         panel.SetActive(true);
         panelGroup.alpha = 0f;
         box.localScale = Vector3.one * 0.8f;
-        panelGroup.DOFade(1f, 0.3f);
-        box.DOScale(1f, 0.3f).SetEase(Ease.OutBack);
+        panelGroup.DOFade(1f, 0.3f).SetUpdate(true);
+        box.DOScale(1f, 0.3f).SetEase(Ease.OutBack).SetUpdate(true);
     }
 
-    private void Hide()
+    private IEnumerator Hide()
     {
+        panelGroup.DOFade(0f, 0.15f).SetUpdate(true);
+        box.DOScale(0.9f, 0.15f).SetUpdate(true);
+        yield return new WaitForSecondsRealtime(0.15f);
         panel.SetActive(false);
     }
 }

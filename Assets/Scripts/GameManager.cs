@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private NotePanel notePanel;
 
     [SerializeField] private GameObject endPanel;
+    [SerializeField] private CanvasGroup endGroup;
     [SerializeField] private Transform endBox;
     [SerializeField] private TMP_Text endTitleText;
     [SerializeField] private TMP_Text endInfoText;
@@ -73,6 +74,8 @@ public class GameManager : MonoBehaviour
         endTitleText.text = title;
         endInfoText.text = "Clues: " + clues + "/5\nTime left: " + GetTime();
         endPanel.SetActive(true);
+        endGroup.alpha = 0f;
+        endGroup.DOFade(1f, 0.3f);
         endBox.localScale = Vector3.zero;
         endBox.DOScale(1f, 0.5f).SetEase(Ease.OutBack);
     }
