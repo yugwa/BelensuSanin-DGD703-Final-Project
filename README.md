@@ -45,7 +45,7 @@ An old cabinet hides a shelf of books. Open it with the key, choose the Room 703
   * *Silent Hill f* (item screen): a found item shown close up on a dark background with a short description.
   * *Jekyll \& Hyde* (backpack screen): torn paper buttons.
   * *Silent Hill f* (room key with a number tag): the idea for the "703" logo.
-  * Western-style Settings screen (image reference, title unknown): torn paper with - / + buttons and holes that light up.
+  * My own Settings drawing: torn paper with - / + buttons and holes that light up. The Settings screen follows its layout.
   * Fairy tale carousel and pop-up books (image references): flat paper layers that make a small scene look deep.
 * **How does the UI help the player?** Time, lives and the five clue slots are always visible, so the player knows at a glance what is found and what is missing. The background stays dark, so paper-coloured items stand out as important.
 
@@ -131,16 +131,16 @@ Video/        Belensu-Sanin-Gameplay.mp4
 I used Claude (Anthropic, Claude Code) as an assistant in this project. It helped with:
 
 * writing the C# scripts and building the Unity scenes,
-* drawing the simple UI pieces: paper button, paper panels, Settings buttons, dots and arrows, and the light,
+* drawing the simple UI pieces: paper button, paper panels, Settings buttons, dots and arrows (after my own Settings drawing), and the light,
 * arranging the Figma board and writing this README in English.
 
-My own work: the idea and design decisions, the five cabinet drawings, the bookshelves, the 703 key, the choice of references, the sizes after the playtest, and the playtest itself.
+My own work: the idea and design decisions, the five cabinet drawings, the bookshelves, the 703 key, the Settings screen drawing, the choice of references, the sizes after the playtest, and the playtest itself.
 
 ## 11\. Credits \& Licences
 
 |Asset|Author / Source|Licence|
 |-|-|-|
-|Cabinet, bookshelf and key drawings|Belensu Sanin|Own work|
+|Cabinet, bookshelf, key and Settings screen drawings|Belensu Sanin|Own work|
 |1942 Report font|Johan Holmdahl, free-typewriter-fonts.com|Free to use, see `Report1942License.txt`|
 |DOTween|Demigiant, Unity Asset Store|Free version, see its readme|
 |TextMesh Pro|Unity|Included with Unity|
