@@ -142,4 +142,4 @@ My own work: the idea and design decisions, the five cabinet drawings, the books
 |1942 Report font|Johan Holmdahl, free-typewriter-fonts.com|Free to use, see `Report1942License.txt`|
 |DOTween|Demigiant, Unity Asset Store|Free version, see its readme|
 |TextMesh Pro|Unity|Included with Unity|
-|"Son of the Dust" (menu music)|\[TODO: artist and link]|\[TODO: licence]|
+|"Son of the Dust" (menu music)|Black Casino and the Ghost, album *Some Dogs Think Their Name Is No* (2013), [YouTube Music](https://music.youtube.com/watch?v=AF5koueCfDs)|Commercial release, ℗ Lucky Machete. Not a free licence; used only in this class project|
