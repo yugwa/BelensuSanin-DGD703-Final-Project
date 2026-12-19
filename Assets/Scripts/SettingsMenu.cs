@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -8,53 +7,79 @@ using UnityEngine.UI;
 // Opens and closes the Settings panel and saves the three settings.
 public class SettingsMenu : MonoBehaviour
 {
+    private const int MaxLevel = 5;
+
     [SerializeField] private GameObject panel;
     [SerializeField] private CanvasGroup panelGroup;
     [SerializeField] private Transform box;
-    [SerializeField] private Slider volumeSlider;
-    [SerializeField] private Toggle musicToggle;
-    [SerializeField] private TMP_Dropdown qualityDropdown;
+
+    [SerializeField] private Image[] soundDots;
+    [SerializeField] private Image[] musicDots;
+    [SerializeField] private Sprite dotOn;
+    [SerializeField] private Sprite dotOff;
+    [SerializeField] private TMP_Text qualityText;
     [SerializeField] private AudioSource music;
 
+    private int soundLevel;
+    private int musicLevel;
+    private int quality;
+
+    // Load the saved settings
     private void Start()
     {
-        // 1. Fill the quality list with the project's quality levels
-        qualityDropdown.ClearOptions();
-        qualityDropdown.AddOptions(new List<string>(QualitySettings.names));
-
-        // 2. Show the saved settings (or the default ones)
-        volumeSlider.value = PlayerPrefs.GetFloat("Volume", 1f);
-        musicToggle.isOn = PlayerPrefs.GetInt("Music", 1) == 1;
-        qualityDropdown.value = PlayerPrefs.GetInt("Quality", QualitySettings.GetQualityLevel());
-
-        // 3. Use them now
-        SetVolume(volumeSlider.value);
-        SetMusic(musicToggle.isOn);
-        SetQuality(qualityDropdown.value);
-
-        // 4. Listen to the player's changes
-        volumeSlider.onValueChanged.AddListener(SetVolume);
-        musicToggle.onValueChanged.AddListener(SetMusic);
-        qualityDropdown.onValueChanged.AddListener(SetQuality);
+        soundLevel = PlayerPrefs.GetInt("SoundLevel", MaxLevel);
+        musicLevel = PlayerPrefs.GetInt("MusicLevel", MaxLevel);
+        quality = PlayerPrefs.GetInt("Quality", QualitySettings.GetQualityLevel());
+        ApplySettings();
     }
 
-    private void SetVolume(float volume)
+    // Minus button: -1, plus button: +1
+    public void ChangeSound(int amount)
     {
-        AudioListener.volume = volume;
-        PlayerPrefs.SetFloat("Volume", volume);
+        soundLevel = Mathf.Clamp(soundLevel + amount, 0, MaxLevel);
+        PlayerPrefs.SetInt("SoundLevel", soundLevel);
+        ApplySettings();
     }
 
-    private void SetMusic(bool isOn)
+    public void ChangeMusic(int amount)
     {
-        // Only the Main Menu has music
-        if (music != null) music.mute = isOn == false;
-        PlayerPrefs.SetInt("Music", isOn ? 1 : 0);
+        musicLevel = Mathf.Clamp(musicLevel + amount, 0, MaxLevel);
+        PlayerPrefs.SetInt("MusicLevel", musicLevel);
+        ApplySettings();
     }
 
-    private void SetQuality(int level)
+    // Left arrow: -1, right arrow: +1
+    public void ChangeQuality(int amount)
     {
-        QualitySettings.SetQualityLevel(level);
-        PlayerPrefs.SetInt("Quality", level);
+        int count = QualitySettings.names.Length;
+        quality = (quality + amount + count) % count;
+        PlayerPrefs.SetInt("Quality", quality);
+        ApplySettings();
+    }
+
+    private void ApplySettings()
+    {
+        AudioListener.volume = (float)soundLevel / MaxLevel;
+        if (music != null) music.volume = (float)musicLevel / MaxLevel; // only the Main Menu has music
+        QualitySettings.SetQualityLevel(quality);
+
+        ShowDots(soundDots, soundLevel);
+        ShowDots(musicDots, musicLevel);
+        qualityText.text = QualitySettings.names[quality].ToUpperInvariant();
+    }
+
+    // Level 3 means: 3 dots on, 2 dots off. A dot that changes punches.
+    private void ShowDots(Image[] dots, int level)
+    {
+        for (int i = 0; i < dots.Length; i++)
+        {
+            Sprite sprite = i < level ? dotOn : dotOff;
+            if (dots[i].sprite == sprite) continue;
+
+            dots[i].sprite = sprite;
+            dots[i].transform.DOComplete();
+            dots[i].transform.DOPunchScale(Vector3.one * 0.4f, 0.3f).SetUpdate(true);
+        }
     }
 
     // Settingsbutton Click Open
@@ -63,7 +88,7 @@ public class SettingsMenu : MonoBehaviour
         StartCoroutine(Show());
     }
 
-    // Settingsbackbutton Click Close
+    // Backbutton and Closebutton Click Close
     public void Close()
     {
         StartCoroutine(Hide());

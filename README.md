@@ -45,6 +45,7 @@ An old cabinet hides a shelf of books. Open it with the key, choose the Room 703
   * *Silent Hill f* (item screen): a found item shown close up on a dark background with a short description.
   * *Jekyll \& Hyde* (backpack screen): torn paper buttons.
   * *Silent Hill f* (room key with a number tag): the idea for the "703" logo.
+  * Western-style Settings screen (image reference, title unknown): torn paper with - / + buttons and holes that light up.
   * Fairy tale carousel and pop-up books (image references): flat paper layers that make a small scene look deep.
 * **How does the UI help the player?** Time, lives and the five clue slots are always visible, so the player knows at a glance what is found and what is missing. The background stays dark, so paper-coloured items stand out as important.
 
@@ -80,7 +81,7 @@ Video/        Belensu-Sanin-Gameplay.mp4
 |-|-|-|-|-|
 |1|Splash|Logo, loading bar|Main Menu (auto)|Done|
 |2|Main Menu|Title, Play, Settings, Quit, the 703 key, the closed cabinet. After Play, the key opens the cabinet. The door shelves hold the books (only the Room 703 book can be opened)|Game (Room 703 book), Settings|Done|
-|3|Settings|Volume slider, music toggle, quality dropdown, Back|Main Menu / Pause|Done|
+|3|Settings|Sound level (- / +), music level (- / +), quality (arrows), Back, close (X)|Main Menu / Pause|Done|
 |4|Game Play|Pop-up book room, five clue slots (0/5), time, lives, key slot, Pause button|Pause, Game Over / Win|Done|
 |5|Pause|Resume, Restart, Settings, Main Menu|Game Play, Settings, Main Menu|Done|
 |6|Game Over / Win|Result, clues found, time left, Restart, Main Menu|Game Play, Main Menu|Done|
@@ -106,6 +107,7 @@ Video/        Belensu-Sanin-Gameplay.mp4
 |13|Settings panel|Pops and fades in, closes faster|Settings / Back clicked|DOScale (Ease.OutBack), DOFade|Done|
 |14|Pause panel|Pops in while the game is stopped|ESC / Pause button|DOScale (Ease.OutBack)|Done|
 |15|Lives text|Pop|Life lost|DOPunchScale|Done|
+|16|Settings level dots|Punch when they light up or go dark|- / + clicked|DOPunchScale|Done|
 
 ## 9\. Playtest
 
@@ -121,7 +123,7 @@ Video/        Belensu-Sanin-Gameplay.mp4
 * What I changed after the test:
 
   * Made the title, the buttons and the game HUD smaller.
-  * Redesigned the Settings panel: torn paper with ink lines like the rest of the menu, a dark background behind it, and the 703 key as the slider handle.
+  * Redesigned the Settings panel: torn paper like the rest of the menu, a dark background behind it, and hand-drawn - / + buttons, glowing holes and arrows instead of plain controls.
   * Numbered the order clue (1 Moon, 2 Skull, 3 Eye, 4 Moth), so it is clear which digit comes first.
 
 ## 10\. AI Use
@@ -129,7 +131,7 @@ Video/        Belensu-Sanin-Gameplay.mp4
 I used Claude (Anthropic, Claude Code) as an assistant in this project. It helped with:
 
 * writing the C# scripts and building the Unity scenes,
-* drawing the simple UI pieces: paper button, paper panels, slider, checkbox, dropdown and light,
+* drawing the simple UI pieces: paper button, paper panels, Settings buttons, dots and arrows, and the light,
 * arranging the Figma board and writing this README in English.
 
 My own work: the idea and design decisions, the five cabinet drawings, the bookshelves, the 703 key, the choice of references, the sizes after the playtest, and the playtest itself.
